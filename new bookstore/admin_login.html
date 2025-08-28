@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="inner-page-container">
+    <h2>Admin Login</h2>
+    <form id="admin-login-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" value="admin" disabled>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="Enter admin password">
+      </div>
+      <div class="form-actions">
+        <button type="submit">Login</button>
+      </div>
+      <p id="error-message" class="error hidden"></p>
+    </form>
+    <p class="back-link">
+        <a href="login.html">← Back to User Login</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById('admin-login-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const passwordInput = document.getElementById('password');
+        const errorMessage = document.getElementById('error-message');
+        
+        // This is a hardcoded password for our simulation.
+        const correctPassword = 'admin'; 
+
+        if (passwordInput.value === correctPassword) {
+            // On successful login, redirect to the admin dashboard.
+            window.location.href = 'admin_dashboard.html';
+        } else {
+            errorMessage.textContent = 'Incorrect password.';
+            errorMessage.classList.remove('hidden');
+        }
+    });
+  </script>
+</body>
+</html>

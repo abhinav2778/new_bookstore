@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2>My Wishlist</h2>
+        <div id="wishlist-content">
+            
+            <p id="wishlist-empty-message" class="wishlist-empty-message">
+                Your wishlist is currently empty. Start saving some books!
+                <br>
+                <a href="catalogue.html" target="_top" class="text-blue-500 font-semibold mt-4 inline-block hover:underline">Browse Books</a>
+            </p>
+            <table class="wishlist-table hidden">
+                <thead>
+                    <tr>
+                        <th>Cover</th>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="wishlist-items">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wishlistItemsContainer = document.getElementById('wishlist-items');
+            const wishlistTable = document.querySelector('.wishlist-table');
+            const wishlistEmptyMessage = document.getElementById('wishlist-empty-message');
+
+            function renderWishlist() {
+                wishlistItemsContainer.innerHTML = '';
+                let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+                if (wishlist.length === 0) {
+                    wishlistEmptyMessage.classList.remove('hidden');
+                    wishlistTable.classList.add('hidden');
+                } else {
+                    wishlistEmptyMessage.classList.add('hidden');
+                    wishlistTable.classList.remove('hidden');
+                    wishlist.forEach(item => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td><img src="${item.image}" alt="${item.title} Cover"></td>
+                            <td>${item.title}</td>
+                            <td>${item.author}</td>
+                            <td>₹${item.price.toFixed(2)}</td>
+                            <td><button class="remove-btn" data-id="${item.id}">Remove</button></td>
+                        `;
+                        wishlistItemsContainer.appendChild(row);
+                    });
+
+                    document.querySelectorAll('.remove-btn').forEach(button => {
+                        button.addEventListener('click', (event) => {
+                            const idToRemove = event.target.dataset.id;
+                            removeBook(idToRemove);
+                        });
+                    });
+                }
+            }
+
+            function removeBook(id) {
+                let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+                wishlist = wishlist.filter(item => item.id !== id);
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                renderWishlist();
+            }
+
+            renderWishlist();
+        });
+    </script>
+</body>
+</html>

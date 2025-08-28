@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EEE Book Catalogue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2>EEE Book Catalogue</h2>
+        <table class="catalogue-table">
+            <thead>
+                <tr>
+                    <th>Cover</th>
+                    <th>Book Title</th>
+                    <th>Author</th>
+                    <th>Publisher</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="pics/power system.webp" alt="Power Systems Cover"></td>
+                    <td>Power System Analysis</td>
+                    <td>Charles Gross</td>
+                    <td>Wiley</td>
+                    <td class="price-text">Rs 80</td>
+                    <td>
+                        <button class="add-to-cart-btn" data-id="7" data-title="Power System Analysis" data-author="Charles Gross" data-price="80" data-image="pics/power system.webp">Add to Cart</button>
+                        <button class="add-to-wishlist-btn" data-id="7" data-title="Power System Analysis" data-author="Charles Gross" data-price="80" data-image="pics/power system.webp">Add to Wishlist</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><img src="pics/control system.webp" alt="Control Systems Cover"></td>
+                    <td>Control Systems Engineering</td>
+                    <td>Norman S. Nise</td>
+                    <td>Wiley</td>
+                    <td class="price-text">Rs 70</td>
+                    <td>
+                        <button class="add-to-cart-btn" data-id="8" data-title="Control Systems Engineering" data-author="Norman S. Nise" data-price="70" data-image="pics/control system.webp">Add to Cart</button>
+                        <button class="add-to-wishlist-btn" data-id="8" data-title="Control Systems Engineering" data-author="Norman S. Nise" data-price="70" data-image="pics/control system.webp">Add to Wishlist</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script src="cart_script.js"></script>
+    <script src="wishlist.js"></script>
+</body>
+</html>

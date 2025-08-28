@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Catalogue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2 id="catalogue-title">Our Book Catalogue</h2>
+
+        <div class="filter-container" style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+            <select id="sort-filter" class="p-2 border rounded">
+                <option value="default">Sort by</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="price-asc">Price: Low to High</option>
+            </select>
+        </div>
+
+        <table class="catalogue-table">
+            <thead>
+                <tr>
+                    <th>Cover</th>
+                    <th>Book Title</th>
+                    <th>Author</th>
+                    <th>Publisher</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="catalogue-body">
+                </tbody>
+        </table>
+        <div id="no-results-message" class="hidden text-center text-gray-500 mt-8"></div>
+    </div>
+
+    <script src="catalogue.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional styles for the checkout page */
+        .checkout-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        .checkout-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .step-card {
+            background-color: #fff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        .step-header {
+            padding: 1rem 1.5rem;
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .step-header .step-number {
+            background-color: #e2e8f0;
+            color: #475569;
+            border-radius: 9999px;
+            width: 1.5rem;
+            height: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+        }
+        .step-content {
+            padding: 1.5rem;
+        }
+        .summary-card {
+            background-color: #fff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 1.5rem;
+            position: sticky;
+            top: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <div id="checkout-view" class="checkout-container">
+        <div class="checkout-steps">
+            <h1 class="text-3xl font-bold text-gray-800">Complete Your Purchase</h1>
+
+            <div class="step-card">
+                <div class="step-header">
+                    <span class="step-number">1</span>
+                    <span>DELIVERY ADDRESS</span>
+                </div>
+                <div class="step-content">
+                    <form id="address-form" novalidate>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                                <input type="text" id="name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" required>
+                                <span class="error-message text-red-500 text-xs mt-1"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="mobile" class="block text-sm font-medium text-gray-700">10-digit mobile number</label>
+                                <input type="tel" id="mobile" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" required>
+                                <span class="error-message text-red-500 text-xs mt-1"></span>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label for="address" class="block text-sm font-medium text-gray-700">Address (Area and Street)</label>
+                            <textarea id="address" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" required></textarea>
+                            <span class="error-message text-red-500 text-xs mt-1"></span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-header">
+                    <span class="step-number">2</span>
+                    <span>PAYMENT OPTIONS</span>
+                </div>
+                <div class="step-content">
+                    <form id="payment-form" novalidate>
+                        <div>
+                            <label for="card-number" class="block text-sm font-medium text-gray-700">Card Number</label>
+                            <input type="text" id="card-number" placeholder="XXXX-XXXX-XXXX-XXXX" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" required>
+                            <span class="error-message text-red-500 text-xs mt-1"></span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mt-4">
+                            <div>
+                                <label for="expiry" class="block text-sm font-medium text-gray-700">Expiry Date</label>
+                                <input type="text" id="expiry" placeholder="MM/YY" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" required>
+                                <span class="error-message text-red-500 text-xs mt-1"></span>
+                            </div>
+                            <div>
+                                <label for="cvv" class="block text-sm font-medium text-gray-700">CVV</label>
+                                <input type="text" id="cvv" placeholder="XXX" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" required>
+                                <span class="error-message text-red-500 text-xs mt-1"></span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <h2 class="text-xl font-semibold border-b pb-4">Order Summary</h2>
+            <div id="summary-items" class="my-4 space-y-4 max-h-60 overflow-y-auto">
+                </div>
+            <div class="border-t pt-4 space-y-2">
+                <div class="flex justify-between text-gray-600">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal">₹0.00</span>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                    <span>Grand Total</span>
+                    <span id="summary-total">₹0.00</span>
+                </div>
+            </div>
+            <button id="place-order-btn" class="w-full bg-amber-500 text-white font-bold py-3 rounded-lg mt-6 hover:bg-amber-600">
+                Place Order
+            </button>
+        </div>
+    </div>
+
+    <div id="empty-cart-view" class="hidden text-center max-w-lg mx-auto mt-20 p-8 bg-white rounded-lg shadow">
+        <h2 class="text-2xl font-bold text-gray-800">Your Cart is Empty</h2>
+        <p class="mt-2 text-gray-600">You have no items in your shopping cart. Let's go find some books!</p>
+        <a href="catalogue.html" target="_top" class="mt-6 inline-block bg-blue-500 text-white font-bold py-2 px-6 rounded hover:bg-blue-600">
+            Continue Shopping
+        </a>
+    </div>
+
+    <div id="order-confirmation-view" class="hidden text-center max-w-lg mx-auto mt-20 p-8 bg-white rounded-lg shadow">
+        <h2 class="text-2xl font-bold text-green-600">✅ Order Placed Successfully!</h2>
+        <p class="mt-2 text-gray-600">Thank you for your purchase. You will receive an email confirmation shortly.</p>
+        <a href="catalogue.html" target="_top" class="mt-6 inline-block bg-blue-500 text-white font-bold py-2 px-6 rounded hover:bg-blue-600">
+            Back to Bookstore
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            const checkoutView = document.getElementById('checkout-view');
+            const emptyCartView = document.getElementById('empty-cart-view');
+            const orderConfirmationView = document.getElementById('order-confirmation-view');
+
+            const summaryItemsContainer = document.getElementById('summary-items');
+            const summarySubtotalEl = document.getElementById('summary-subtotal');
+            const summaryTotalEl = document.getElementById('summary-total');
+            const placeOrderBtn = document.getElementById('place-order-btn');
+
+            /**
+             * Renders the order summary based on the cart data.
+             */
+            function renderOrderSummary() {
+                // If cart is empty, show the empty cart view and hide the checkout form
+                if (cart.length === 0) {
+                    checkoutView.classList.add('hidden');
+                    emptyCartView.classList.remove('hidden');
+                    return;
+                }
+
+                summaryItemsContainer.innerHTML = '';
+                let subtotal = 0;
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'flex items-center gap-4';
+                    itemElement.innerHTML = `
+                        <img src="${item.image}" alt="${item.title}" class="w-16 h-20 object-cover rounded">
+                        <div class="flex-grow">
+                            <p class="font-semibold text-sm">${item.title}</p>
+                            <p class="text-xs text-gray-500">Qty: ${item.quantity}</p>
+                        </div>
+                        <span class="text-sm font-medium">₹${itemTotal.toFixed(2)}</span>
+                    `;
+                    summaryItemsContainer.appendChild(itemElement);
+                });
+
+                summarySubtotalEl.textContent = `₹${subtotal.toFixed(2)}`;
+                summaryTotalEl.textContent = `₹${subtotal.toFixed(2)}`;
+            }
+
+            /**
+             * Handles the final order placement.
+             */
+            function placeOrder() {
+                // Basic validation check
+                const name = document.getElementById('name').value;
+                const mobile = document.getElementById('mobile').value;
+                const address = document.getElementById('address').value;
+                const cardNumber = document.getElementById('card-number').value;
+
+                if (!name || !mobile || !address || !cardNumber) {
+                    alert('Please fill in all address and payment details.');
+                    return;
+                }
+
+                // Clear the cart from storage
+                localStorage.removeItem('cart');
+
+                // Notify the main window to update the cart icon to zero
+                window.parent.postMessage('update-cart-icon', '*');
+
+                // Show the confirmation message
+                checkoutView.classList.add('hidden');
+                orderConfirmationView.classList.remove('hidden');
+            }
+
+            placeOrderBtn.addEventListener('click', placeOrder);
+
+            // Initial render of the summary
+            renderOrderSummary();
+        });
+    </script>
+</body>
+</html>

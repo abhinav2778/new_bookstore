@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIVIL Book Catalogue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2>CIVIL Book Catalogue</h2>
+        <table class="catalogue-table">
+            <thead>
+                <tr>
+                    <th>Cover</th>
+                    <th>Book Title</th>
+                    <th>Author</th>
+                    <th>Publisher</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="pics/Structural-Analysis-Hibbeler-8th-ed-Textbook-1-320.webp" alt="Structural Analysis Cover"></td>
+                    <td>Structural Analysis</td>
+                    <td>R.C. Hibbeler</td>
+                    <td>Pearson</td>
+                    <td class="price-text">Rs 90</td>
+                    <td>
+                        <button class="add-to-cart-btn" data-id="1" data-title="Structural Analysis" data-author="R.C. Hibbeler" data-price="90" data-image="pics/Structural-Analysis-Hibbeler-8th-ed-Textbook-1-320.webp">Add to Cart</button>
+                        <button class="add-to-wishlist-btn" data-id="1" data-title="Structural Analysis" data-author="R.C. Hibbeler" data-price="90" data-image="pics/Structural-Analysis-Hibbeler-8th-ed-Textbook-1-320.webp">Add to Wishlist</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><img src="pics/fluid.webp" alt="Fluid Mechanics Cover"></td>
+                    <td>Fluid Mechanics</td>
+                    <td>Yunus A. Cengel</td>
+                    <td>McGraw Hill</td>
+                    <td class="price-text">Rs 85</td>
+                    <td>
+                        <button class="add-to-cart-btn" data-id="2" data-title="Fluid Mechanics" data-author="Yunus A. Cengel" data-price="85" data-image="pics/fluid.webp">Add to Cart</button>
+                        <button class="add-to-wishlist-btn" data-id="2" data-title="Fluid Mechanics" data-author="Yunus A. Cengel" data-price="85" data-image="pics/fluid.webp">Add to Wishlist</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script src="cart_script.js"></script>
+    <script src="wishlist.js"></script>
+</body>
+</html>

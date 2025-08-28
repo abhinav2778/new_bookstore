@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2>My Profile</h2>
+        <div class="profile-info">
+            <p>Name: <span>Abhinav</span></p>
+            <p>Email: <span>abhinav@example.com</span></p>
+            <p>Phone: <span>+919061060686</span></p>
+            <p>Member Since: <span>January 2024</span></p>
+        </div>
+        <div class="profile-actions">
+            <button class="logout-btn" onclick="logout()">Logout</button>
+            <button class="login-btn" onclick="loginAnotherAccount()">Login to another account</button>
+        </div>
+    </div>
+    <script>
+        function logout() {
+            alert('You have been logged out.');
+            localStorage.setItem('isLoggedIn', 'false');
+            window.parent.location.href = 'index.html'; 
+        }
+        function loginAnotherAccount() {
+            localStorage.setItem('isLoggedIn', 'false');
+            window.parent.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

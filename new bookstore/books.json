@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Structural Analysis",
+    "author": "R.C. Hibbeler",
+    "publisher": "Pearson",
+    "price": 90,
+    "image": "pics/Structural-Analysis-Hibbeler-8th-ed-Textbook-1-320.webp",
+    "category": "civil"
+  },
+  {
+    "id": 2,
+    "title": "Fluid Mechanics",
+    "author": "Yunus A. Cengel",
+    "publisher": "McGraw Hill",
+    "price": 85,
+    "image": "pics/fluid.webp",
+    "category": "civil"
+  },
+  {
+    "id": 3,
+    "title": "XML Bible",
+    "author": "Winston",
+    "publisher": "Wiley",
+    "price": 40.5,
+    "image": "pics/xml bible.webp",
+    "category": "cse"
+  },
+  {
+    "id": 4,
+    "title": "Artificial Intelligence: A Modern Approach",
+    "author": "S. Russel",
+    "publisher": "Princeton Hall",
+    "price": 63,
+    "image": "pics/ai.webp",
+    "category": "cse"
+  },
+  {
+    "id": 5,
+    "title": "Signals and Systems",
+    "author": "Alan V. Oppenheim",
+    "publisher": "Pearson",
+    "price": 75,
+    "image": "pics/sigbals.webp",
+    "category": "ece"
+  },
+  {
+    "id": 6,
+    "title": "Digital Electronics",
+    "author": "M. Morris Mano",
+    "publisher": "Prentice Hall",
+    "price": 55,
+    "image": "pics/used-digital-design-third-edition-by-m-morris-mano-used-original-imagfyarf4hd3wdr.webp",
+    "category": "ece"
+  },
+  {
+    "id": 7,
+    "title": "Power System Analysis",
+    "author": "Charles Gross",
+    "publisher": "Wiley",
+    "price": 80,
+    "image": "pics/power system.webp",
+    "category": "eee"
+  },
+  {
+    "id": 8,
+    "title": "Control Systems Engineering",
+    "author": "Norman S. Nise",
+    "publisher": "Wiley",
+    "price": 70,
+    "image": "pics/control system.webp",
+    "category": "eee"
+  }
+]

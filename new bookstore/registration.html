@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="inner-page-container">
+    <h2>New User Registration</h2>
+    <form id="registration-form" novalidate>
+      <div class="form-group">
+        <label for="reg-username">Username:</label>
+        <input type="text" id="reg-username" name="reg-username" placeholder="Choose a username" required />
+        <span class="error-message" id="username-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Email:</label>
+        <input type="email" id="reg-email" name="reg-email" placeholder="Enter your email" required />
+        <span class="error-message" id="email-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="reg-phone">Phone Number:</label>
+        <input type="tel" id="reg-phone" name="reg-phone" placeholder="Enter your 10-digit phone number" required />
+        <span class="error-message" id="phone-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Password:</label>
+        <input type="password" id="reg-password" name="reg-password" placeholder="Create a password" required />
+        <div class="password-strength">
+            <div class="strength-bar" id="strength-bar"></div>
+        </div>
+        <div class="strength-text" id="strength-text"></div>
+        <span class="error-message" id="password-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="confirm-password">Confirm Password:</label>
+        <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required />
+        <span class="error-message" id="confirm-password-error"></span>
+      </div>
+      <div class="form-actions">
+        <button type="submit" id="submit-button" disabled>Register</button>
+        <button type="reset">Clear</button>
+      </div>
+    </form>
+    <p class="login-link">
+      Already have an account?
+      <a href="login.html" target="rightFrame">Login here</a>
+    </p>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('registration-form');
+        const usernameInput = document.getElementById('reg-username');
+        const emailInput = document.getElementById('reg-email');
+        const phoneInput = document.getElementById('reg-phone');
+        const passwordInput = document.getElementById('reg-password');
+        const confirmPasswordInput = document.getElementById('confirm-password');
+        const submitButton = document.getElementById('submit-button');
+
+        const usernameError = document.getElementById('username-error');
+        const emailError = document.getElementById('email-error');
+        const phoneError = document.getElementById('phone-error');
+        const passwordError = document.getElementById('password-error');
+        const confirmPasswordError = document.getElementById('confirm-password-error');
+        
+        const strengthBar = document.getElementById('strength-bar');
+        const strengthText = document.getElementById('strength-text');
+
+        // Simulate a database of existing users
+        const mockDatabase = ['admin', 'testuser', 'Abhinav'];
+
+        const validators = {
+            username: () => {
+                const username = usernameInput.value;
+                const usernameRegex = /^[a-zA-Z0-9_-]{3,16}$/; // Letters, numbers, underscore, hyphen, 3-16 chars
+
+                if (!usernameRegex.test(username)) {
+                    usernameError.textContent = 'Username must be 3-16 characters long and can only contain letters, numbers, underscores, and hyphens.';
+                    return false;
+                }
+                
+                // Case-insensitive check for existing username
+                if (mockDatabase.some(u => u.toLowerCase() === username.toLowerCase())) {
+                    usernameError.textContent = 'Username already exists. Please choose another.';
+                    return false;
+                }
+
+                usernameError.textContent = '';
+                return true;
+            },
+            email: () => {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(emailInput.value)) {
+                    emailError.textContent = 'Please enter a valid email address.';
+                    return false;
+                }
+                emailError.textContent = '';
+                return true;
+            },
+            phone: () => {
+                const phoneRegex = /^\d{10}$/;
+                if (!phoneRegex.test(phoneInput.value)) {
+                    phoneError.textContent = 'Please enter a valid 10-digit phone number.';
+                    return false;
+                }
+                phoneError.textContent = '';
+                return true;
+            },
+            password: () => {
+                const value = passwordInput.value;
+                let strength = 0;
+                if (value.length >= 8) strength++;
+                if (/[A-Z]/.test(value)) strength++;
+                if (/[a-z]/.test(value)) strength++;
+                if (/[0-9]/.test(value)) strength++;
+                if (/[^A-Za-z0-9]/.test(value)) strength++;
+
+                const strengthLevels = {
+                    0: { width: '0%', color: 'transparent', text: '' },
+                    1: { width: '20%', color: '#e53e3e', text: 'Very Weak' },
+                    2: { width: '40%', color: '#dd6b20', text: 'Weak' },
+                    3: { width: '60%', color: '#f6e05e', text: 'Moderate' },
+                    4: { width: '80%', color: '#48bb78', text: 'Strong' },
+                    5: { width: '100%', color: '#38a169', text: 'Very Strong' },
+                };
+
+                strengthBar.style.width = strengthLevels[strength].width;
+                strengthBar.style.backgroundColor = strengthLevels[strength].color;
+                strengthText.textContent = strengthLevels[strength].text;
+                strengthText.style.color = strengthLevels[strength].color;
+
+                if (strength < 2) {
+                    passwordError.textContent = 'Password is too weak.';
+                    return false;
+                }
+                passwordError.textContent = '';
+                return true;
+            },
+            confirmPassword: () => {
+                if (passwordInput.value !== confirmPasswordInput.value) {
+                    confirmPasswordError.textContent = 'Passwords do not match.';
+                    return false;
+                }
+                 if(confirmPasswordInput.value == ""){
+                    confirmPasswordError.textContent = 'Please confirm your password.';
+                    return false;
+                }
+                confirmPasswordError.textContent = '';
+                return true;
+            }
+        };
+
+        function validateForm() {
+            const isUsernameValid = validators.username();
+            const isEmailValid = validators.email();
+            const isPhoneValid = validators.phone();
+            const isPasswordValid = validators.password();
+            const isConfirmPasswordValid = validators.confirmPassword();
+
+            submitButton.disabled = !(isUsernameValid && isEmailValid && isPhoneValid && isPasswordValid && isConfirmPasswordValid);
+        }
+
+        usernameInput.addEventListener('input', validateForm);
+        emailInput.addEventListener('input', validateForm);
+        phoneInput.addEventListener('input', validateForm);
+        passwordInput.addEventListener('input', validateForm);
+        confirmPasswordInput.addEventListener('input', validateForm);
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault(); 
+            if (!submitButton.disabled) {
+                alert('Registration successful!');
+                // Add the new username to our mock database
+                mockDatabase.push(usernameInput.value);
+                form.reset();
+                validateForm();
+            }
+        });
+    });
+  </script>
+</body>
+</html>

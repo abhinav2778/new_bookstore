@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE Book Catalogue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2>CSE Book Catalogue</h2>
+        <table class="catalogue-table">
+            <thead>
+                <tr>
+                    <th>Cover</th>
+                    <th>Book Title</th>
+                    <th>Author</th>
+                    <th>Publisher</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="pics/xml bible.webp" alt="XML Bible Cover"></td>
+                    <td>XML Bible</td>
+                    <td>Winston</td>
+                    <td>Wiley</td>
+                    <td class="price-text">Rs 40.5</td>
+                    <td>
+                        <button class="add-to-cart-btn" data-id="3" data-title="XML Bible" data-author="Winston" data-price="40.5" data-image="pics/xml bible.webp">Add to Cart</button>
+                        <button class="add-to-wishlist-btn" data-id="3" data-title="XML Bible" data-author="Winston" data-price="40.5" data-image="pics/xml bible.webp">Add to Wishlist</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><img src="pics/ai.webp" alt="AI Book Cover"></td>
+                    <td>Artificial Intelligence: A Modern Approach</td>
+                    <td>S. Russel</td>
+                    <td>Princeton Hall</td>
+                    <td class="price-text">Rs 63</td>
+                    <td>
+                        <button class="add-to-cart-btn" data-id="4" data-title="Artificial Intelligence: A Modern Approach" data-author="S. Russel" data-price="63" data-image="pics/ai.webp">Add to Cart</button>
+                        <button class="add-to-wishlist-btn" data-id="4" data-title="Artificial Intelligence: A Modern Approach" data-author="S. Russel" data-price="63" data-image="pics/ai.webp">Add to Wishlist</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script src="cart_script.js"></script>
+    <script src="wishlist.js"></script>
+</body>
+</html>

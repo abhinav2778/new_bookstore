@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-50">
+    <div class="inner-page-container max-w-lg w-full">
+        <div id="success-message" class="hidden text-center p-8 bg-green-50 rounded-lg border border-green-200">
+            <h2 class="text-2xl font-bold text-green-700">Thank You!</h2>
+            <p class="mt-2 text-green-600">Your feedback has been received. We appreciate you taking the time to help us improve.</p>
+        </div>
+
+        <div id="feedback-form-container">
+            <h2 class="text-center">We Appreciate Your Feedback!</h2>
+            <form id="feedback-form">
+                <div class="form-group mb-4">
+                    <label for="name" class="block text-left font-medium text-gray-700">Your Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required class="mt-1 w-full rounded-md border-gray-300 shadow-sm">
+                </div>
+                <div class="form-group mb-4">
+                    <label for="email" class="block text-left font-medium text-gray-700">Your Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required class="mt-1 w-full rounded-md border-gray-300 shadow-sm">
+                </div>
+                <div class="form-group mb-6">
+                    <label for="feedback" class="block text-left font-medium text-gray-700">Your Feedback:</label>
+                    <textarea id="feedback" name="feedback" rows="5" placeholder="Enter your feedback here..." required class="mt-1 w-full rounded-md border-gray-300 shadow-sm"></textarea>
+                </div>
+                <div class="form-actions flex justify-center gap-4">
+                    <button type="submit" class="bg-green-500 text-white font-bold py-2 px-6 rounded hover:bg-green-600">Submit Feedback</button>
+                    <button type="reset" class="bg-gray-200 text-gray-700 font-bold py-2 px-6 rounded hover:bg-gray-300">Clear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('feedback-form');
+            const formContainer = document.getElementById('feedback-form-container');
+            const successMessage = document.getElementById('success-message');
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault(); // Prevent the default form submission
+
+                // In a real application, this is where you would send the form data to a server.
+                // For this simulation, we'll just show the success message.
+
+                formContainer.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+
+                // Optional: Reset the form after a delay
+                setTimeout(() => {
+                    form.reset();
+                    successMessage.classList.add('hidden');
+                    formContainer.classList.remove('hidden');
+                }, 5000); // Show the success message for 5 seconds
+            });
+        });
+    </script>
+</body>
+</html>

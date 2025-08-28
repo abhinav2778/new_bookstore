@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECE Book Catalogue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2>ECE Book Catalogue</h2>
+        <table class="catalogue-table">
+            <thead>
+                <tr>
+                    <th>Cover</th>
+                    <th>Book Title</th>
+                    <th>Author</th>
+                    <th>Publisher</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="pics/sigbals.webp" alt="Signals and Systems Cover"></td>
+                    <td>Signals and Systems</td>
+                    <td>Alan V. Oppenheim</td>
+                    <td>Pearson</td>
+                    <td class="price-text">Rs 75</td>
+                    <td>
+                        <button class="add-to-cart-btn" data-id="5" data-title="Signals and Systems" data-author="Alan V. Oppenheim" data-price="75" data-image="pics/sigbals.webp">Add to Cart</button>
+                        <button class="add-to-wishlist-btn" data-id="5" data-title="Signals and Systems" data-author="Alan V. Oppenheim" data-price="75" data-image="pics/sigbals.webp">Add to Wishlist</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><img src="pics/used-digital-design-third-edition-by-m-morris-mano-used-original-imagfyarf4hd3wdr.webp" alt="Digital Electronics Cover"></td>
+                    <td>Digital Electronics</td>
+                    <td>M. Morris Mano</td>
+                    <td>Prentice Hall</td>
+                    <td class="price-text">Rs 55</td>
+                    <td>
+                        <button class="add-to-cart-btn" data-id="6" data-title="Digital Electronics" data-author="M. Morris Mano" data-price="55" data-image="pics/used-digital-design-third-edition-by-m-morris-mano-used-original-imagfyarf4hd3wdr.webp">Add to Cart</button>
+                        <button class="add-to-wishlist-btn" data-id="6" data-title="Digital Electronics" data-author="M. Morris Mano" data-price="55" data-image="pics/used-digital-design-third-edition-by-m-morris-mano-used-original-imagfyarf4hd3wdr.webp">Add to Wishlist</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script src="cart_script.js"></script>
+    <script src="wishlist.js"></script>
+</body>
+</html>

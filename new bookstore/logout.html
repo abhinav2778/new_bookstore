@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2>Logout Successful</h2>
+        <p class="message-success">You have been successfully logged out.</p>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Clear all data from local storage
+            localStorage.clear();
+            // In a real application, you would also clear session data on the server
+        });
+    </script>
+</body>
+</html>

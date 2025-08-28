@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2>Your Shopping Cart</h2>
+        <div id="cart-content" class="cart-content">
+            
+            <p id="cart-empty-message" class="cart-empty-message hidden">
+                Your cart is currently empty. Start adding some amazing books!
+                <br>
+                <a href="catalogue.html" target="_top" class="text-blue-500 font-semibold mt-4 inline-block hover:underline">Continue Shopping</a>
+            </p>
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Cover</th>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items">
+                    </tbody>
+            </table>
+            <div class="promo-code-section">
+                <input type="text" id="promo-code" placeholder="Enter promo code">
+                <button onclick="applyPromo()">Apply</button>
+            </div>
+            <div id="cart-total" class="cart-total hidden"></div>
+            <div class="checkout-actions">
+                <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            const cartEmptyMessage = document.getElementById('cart-empty-message');
+            let promoApplied = false;
+
+            function renderCart() {
+                cartItemsContainer.innerHTML = '';
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                let grandTotal = 0;
+                let finalTotal = 0;
+
+                if (cart.length === 0) {
+                    cartEmptyMessage.classList.remove('hidden');
+                    cartTotalElement.classList.add('hidden');
+                    document.querySelector('.cart-table').classList.add('hidden');
+                    document.querySelector('.promo-code-section').classList.add('hidden');
+                    document.querySelector('.checkout-actions').classList.add('hidden');
+                } else {
+                    cartEmptyMessage.classList.add('hidden');
+                    document.querySelector('.cart-table').classList.remove('hidden');
+                    document.querySelector('.promo-code-section').classList.remove('hidden');
+                    document.querySelector('.checkout-actions').classList.remove('hidden');
+                    
+                    cart.forEach((item, index) => {
+                        const itemTotal = item.price * item.quantity;
+                        grandTotal += itemTotal;
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td><img src="${item.image}" alt="${item.title} Cover"></td>
+                            <td>${item.title}</td>
+                            <td>${item.author}</td>
+                            <td>₹${item.price.toFixed(2)}</td>
+                            <td>
+                                <div class="quantity-control">
+                                    <button class="quantity-decrease-btn" data-id="${item.id}">-</button>
+                                    <input type="number" class="quantity-input" value="${item.quantity}" data-id="${item.id}" min="1">
+                                    <button class="quantity-increase-btn" data-id="${item.id}">+</button>
+                                </div>
+                            </td>
+                            <td>₹${itemTotal.toFixed(2)}</td>
+                            <td><button class="remove-btn" data-id="${item.id}">Remove</button></td>
+                        `;
+                        cartItemsContainer.appendChild(row);
+                    });
+                    
+                    finalTotal = grandTotal;
+                    if (promoApplied) {
+                        const discount = grandTotal * 0.10; // 10% discount for example
+                        finalTotal = grandTotal - discount;
+                        cartTotalElement.innerHTML = `
+                            <p>Subtotal: ₹${grandTotal.toFixed(2)}</p>
+                            <p class="text-green-600">Discount (10%): -₹${discount.toFixed(2)}</p>
+                            <p class="font-bold">Grand Total: ₹${finalTotal.toFixed(2)}</p>
+                        `;
+                    } else {
+                        cartTotalElement.innerHTML = `<p class="font-bold">Grand Total: ₹${grandTotal.toFixed(2)}</p>`;
+                    }
+
+                    cartTotalElement.classList.remove('hidden');
+                }
+                
+                // This function attaches event listeners after the cart is rendered
+                attachEventListeners();
+                
+                // Notify the parent window to update the main cart icon
+                window.parent.postMessage('update-cart-icon', '*');
+            }
+
+            function attachEventListeners() {
+                document.querySelectorAll('.remove-btn').forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const idToRemove = event.target.dataset.id;
+                        removeBook(idToRemove);
+                    });
+                });
+
+                document.querySelectorAll('.quantity-increase-btn').forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const id = event.target.dataset.id;
+                        updateQuantity(id, 1);
+                    });
+                });
+
+                document.querySelectorAll('.quantity-decrease-btn').forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const id = event.target.dataset.id;
+                        updateQuantity(id, -1);
+                    });
+                });
+                
+                document.querySelectorAll('.quantity-input').forEach(input => {
+                    input.addEventListener('change', (event) => {
+                        const id = event.target.dataset.id;
+                        const newQuantity = parseInt(event.target.value, 10);
+                        if (newQuantity > 0) {
+                            setQuantity(id, newQuantity);
+                        } else {
+                            removeBook(id);
+                        }
+                    });
+                });
+            }
+
+            function removeBook(id) {
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                cart = cart.filter(item => item.id !== id);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderCart();
+            }
+
+            function updateQuantity(id, change) {
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const bookToUpdate = cart.find(item => item.id === id);
+
+                if (bookToUpdate) {
+                    bookToUpdate.quantity += change;
+                    if (bookToUpdate.quantity <= 0) {
+                        removeBook(id);
+                    } else {
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                        renderCart();
+                    }
+                }
+            }
+            
+            function setQuantity(id, newQuantity) {
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const bookToUpdate = cart.find(item => item.id === id);
+
+                if (bookToUpdate) {
+                    bookToUpdate.quantity = newQuantity;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCart();
+                }
+            }
+
+            window.applyPromo = function() {
+                const promoCodeInput = document.getElementById('promo-code');
+                const code = promoCodeInput.value.toUpperCase();
+                const validPromoCodes = ["SAVE10", "PROMO20"]; // Hardcoded promo codes
+
+                if (validPromoCodes.includes(code) && !promoApplied) {
+                    promoApplied = true;
+                    alert("Promo code applied successfully!");
+                    renderCart();
+                } else if (promoApplied) {
+                    alert("A promo code is already applied.");
+                } else {
+                    alert("Invalid promo code.");
+                }
+            };
+            
+            window.proceedToCheckout = function() {
+                window.location.href = "checkout.html";
+            };
+
+            renderCart();
+        });
+    </script>
+</body>
+</html>
